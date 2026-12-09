@@ -31,7 +31,7 @@
 - **Consent-first analytics.** Google Analytics 4 loads only after the visitor accepts the cookie banner. Refusing or revoking the choice deletes the `_ga` cookies, and visitors can change their mind at any time from the Privacy Policy.
 - **Interactive 3D badge.** A physics-driven lanyard on the *Studio* page, built with React Three Fiber and Rapier.
 - **Downloadable forms library.** 11 forms (TFR, F24, F23, tax deductions, attendance sheet…) grouped by category, each with an in-page PDF preview.
-- **Local SEO and quick contact.** Page metadata targets local search, and a WhatsApp Business shortcut appears on every page.
+- **Local SEO and quick contact.** Every page has its own title, description and canonical URL, the sitemap and `robots.txt` are generated at build time, and a WhatsApp Business shortcut appears on every page.
 
 ## Tech stack
 
@@ -40,7 +40,7 @@
 | Framework | [Next.js 16](https://nextjs.org/) (App Router), [React 19](https://react.dev/) |
 | Language | [TypeScript](https://www.typescriptlang.org/) |
 | Styling | [Tailwind CSS 4](https://tailwindcss.com/) + per-page CSS |
-| 3D & motion | [Three.js](https://threejs.org/), [React Three Fiber](https://r3f.docs.pmnd.rs/), [Rapier](https://rapier.rs/), [Framer Motion](https://motion.dev/), [dotLottie](https://lottiefiles.com/) |
+| 3D & motion | [Three.js](https://threejs.org/), [React Three Fiber](https://r3f.docs.pmnd.rs/), [Rapier](https://rapier.rs/), [Motion](https://motion.dev/), [dotLottie](https://lottiefiles.com/) |
 | Email | [Resend](https://resend.com/) |
 | Analytics | Google Analytics 4, loaded only after consent |
 | Hosting | [Vercel](https://vercel.com/), with continuous deployment from `main` |
@@ -63,7 +63,7 @@
 
 ```
 app/
-├── layout.tsx                 # Root layout: metadata, splash screen, cookie consent
+├── layout.tsx                 # Root layout: shared metadata, splash screen, cookie consent
 ├── page.tsx                   # Home
 ├── studio/                    # About page
 ├── servizi/                   # consulenza / paghe / amministrazione
@@ -71,19 +71,23 @@ app/
 ├── contatti/                  # Contact form
 ├── privacy/                   # Privacy & cookie policy
 ├── api/contatti/route.ts      # Contact endpoint: validation, escaping, rate limit, Resend
+├── robots.ts                  # /robots.txt
+├── sitemap.ts                 # /sitemap.xml, regenerated on every build
 └── components/
     ├── CookieConsent/         # Consent banner, loads GA4 only after opt-in
     ├── SplashScreen/          # Intro animation
     ├── lanyard/               # 3D physics badge (R3F + Rapier)
-    └── …                      # TiltedCard, WobbleCard, LogoLoop
-components/ui/                 # Shared UI primitives (shadcn/ui)
-lib/utils.ts                   # Class-name helper
+    ├── TiltedCard/            # Home service cards with Lottie animations
+    ├── WobbleCard/            # About page cards
+    └── LogoLoop/              # Scrolling text marquee
 public/
 ├── img/                       # Images and logos
 ├── lanyard/                   # 3D model and textures
-├── lottie/                    # Lottie animations
 └── moduli/                    # Downloadable forms (PDF / XLSX)
+docs/images/                   # README screenshot
 ```
+
+Each route folder has its own `layout.tsx` that sets the page title, description and canonical URL, because the pages themselves are client components.
 
 ## Running locally
 

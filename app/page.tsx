@@ -7,7 +7,7 @@ import TiltedCard from "./components/TiltedCard/TiltedCard";
 import LogoLoop from "./components/LogoLoop/LogoLoop";
 import { useEffect, useState, useRef } from "react";
 import Link from "next/link";
-import { motion, useScroll, useTransform, MotionValue } from "framer-motion";
+import { motion, useScroll, useTransform, MotionValue } from "motion/react";
 
 
 
