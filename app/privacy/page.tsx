@@ -80,7 +80,7 @@ export default function PrivacyPage() {
             Informativa sul trattamento dei dati personali ai sensi del Regolamento UE 2016/679 (GDPR)
           </p>
           <p style={{ color: 'rgba(255,255,255,0.3)', fontSize: '0.8rem', marginTop: 16 }}>
-            Ultimo aggiornamento: marzo 2026
+            Ultimo aggiornamento: dicembre 2026
           </p>
         </div>
 
@@ -98,7 +98,7 @@ export default function PrivacyPage() {
           </Section>
 
           <Section num="2" title="Tipologie di dati raccolti">
-            <p>Attraverso il sito <strong>studiobaioccoromana.it</strong> vengono raccolti i seguenti dati personali:</p>
+            <p>Attraverso il sito <strong>studioromanabaiocco.it</strong> vengono raccolti i seguenti dati personali:</p>
             <SubSection title="2.1 — Form di contatto">
               <p>Compilando il modulo presente nella pagina Contatti, l'utente fornisce volontariamente:</p>
               <ul>
@@ -172,7 +172,7 @@ export default function PrivacyPage() {
               <p>Per maggiori informazioni: <a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noreferrer">vercel.com/legal/privacy-policy</a></p>
             </SubSection>
             <SubSection title="Aruba S.p.A. — Registrazione e gestione del dominio">
-              <p>Il dominio <strong>studiobaioccoromana.it</strong> è registrato e gestito tramite <strong>Aruba S.p.A.</strong> (Italia, Ponte San Pietro — BG), provider italiano soggetto alla normativa europea sulla protezione dei dati. Aruba gestisce i dati anagrafici e di contatto del titolare del dominio ai fini della registrazione e del mantenimento del dominio stesso, secondo i requisiti previsti da Registro.it e ICANN.</p>
+              <p>Il dominio <strong>studioromanabaiocco.it</strong> è registrato e gestito tramite <strong>Aruba S.p.A.</strong> (Italia, Ponte San Pietro — BG), provider italiano soggetto alla normativa europea sulla protezione dei dati. Aruba gestisce i dati anagrafici e di contatto del titolare del dominio ai fini della registrazione e del mantenimento del dominio stesso, secondo i requisiti previsti da Registro.it e ICANN.</p>
               <p>Per maggiori informazioni: <a href="https://www.aruba.it/documents/tc-files/it/03_informativa_privacy_clienti.aspx" target="_blank" rel="noreferrer">aruba.it — Informativa Privacy</a></p>
             </SubSection>
             <SubSection title="Google Analytics 4 — Analisi del traffico">
@@ -201,7 +201,7 @@ export default function PrivacyPage() {
           </Section>
 
           <Section num="8" title="Cookie">
-            <p>Il sito <strong>studiobaioccoromana.it</strong> utilizza le seguenti tipologie di cookie:</p>
+            <p>Il sito <strong>studioromanabaiocco.it</strong> utilizza le seguenti tipologie di cookie:</p>
             <div className="privacy-table-wrap">
               <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.88rem', marginTop: 12 }}>
                 <thead>
