@@ -1,5 +1,5 @@
 {
-  "name": "sito_mamma",
+  "name": "studio-baiocco",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -13,27 +13,16 @@
     "@react-three/drei": "^10.7.7",
     "@react-three/fiber": "^9.5.0",
     "@react-three/rapier": "^2.2.0",
-    "@shadergradient/react": "^2.4.20",
-    "@tabler/icons-react": "^3.40.0",
-    "camera-controls": "^3.1.2",
-    "class-variance-authority": "^0.7.1",
-    "clsx": "^2.1.1",
     "framer-motion": "^12.35.1",
     "lightningcss": "^1.32.0",
-    "lucide-react": "^0.563.0",
     "meshline": "^3.3.1",
     "motion": "^12.35.1",
     "next": "^16.2.2",
-    "ogl": "^1.0.11",
     "postcss": "^8.5.6",
-    "radix-ui": "^1.4.3",
     "react": "19.2.3",
     "react-dom": "19.2.3",
-    "react-parallax-tilt": "^1.7.319",
     "resend": "^6.9.3",
-    "tailwind-merge": "^3.5.0",
-    "three": "^0.182.0",
-    "three-stdlib": "^2.36.1"
+    "three": "^0.182.0"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.1.18",
