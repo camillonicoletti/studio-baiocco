@@ -1,12 +1,29 @@
-# Studio Romana Baiocco — Website
+<h1 align="center">Studio Romana Baiocco</h1>
 
-Production website for **Studio Romana Baiocco**, a labour-consulting firm (payroll, HR administration and employment law) in Matera, Italy.
+<p align="center">
+  <img src="https://img.shields.io/badge/status-live-2E7D32?style=flat-square" alt="Status: live">
+  <img src="https://img.shields.io/badge/Next.js-16-000000?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js 16">
+  <img src="https://img.shields.io/badge/React-19-149ECA?style=flat-square&logo=react&logoColor=white" alt="React 19">
+  <img src="https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript">
+  <img src="https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS 4">
+  <img src="https://img.shields.io/badge/Three.js-R3F-000000?style=flat-square&logo=threedotjs&logoColor=white" alt="Three.js with React Three Fiber">
+  <img src="https://img.shields.io/badge/deploy-Vercel-000000?style=flat-square&logo=vercel&logoColor=white" alt="Deployed on Vercel">
+</p>
 
-I designed, built and maintain it as a real client project, live since February 2026. The work covers UI, front end, the contact back end, analytics/consent and deployment.
+<p align="center">
+  <b>Production website</b> for a labour-consulting firm in Matera, Italy · Live since February 2026
+</p>
 
-🌐 **Live:** [studioromanabaiocco.it](https://www.studioromanabaiocco.it)
+<p align="center">
+  <a href="https://www.studioromanabaiocco.it"><img src="https://img.shields.io/badge/%F0%9F%8C%90%20Website-studioromanabaiocco.it-002384?style=for-the-badge" alt="Visit the website"></a>
+  <a href="#highlights"><img src="https://img.shields.io/badge/%E2%9C%A8%20Highlights-What's%20inside-E4572E?style=for-the-badge" alt="Highlights"></a>
+</p>
 
----
+<p align="center">
+  <a href="https://www.studioromanabaiocco.it"><img src="docs/images/home.webp" alt="Studio Romana Baiocco homepage" width="900"></a>
+</p>
+
+**Studio Romana Baiocco** is a labour-consulting firm in Matera, Italy, working on payroll, HR administration and employment law. I designed, built and maintain its website as a real client project. My work covers the UI, the front end, the contact back end, analytics with consent, and deployment.
 
 ## Highlights
 
