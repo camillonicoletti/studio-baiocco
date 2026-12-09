@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import '../navbar.css';
 import '../globals.css';
+import { openCookieSettings } from '../components/CookieConsent/CookieConsent';
 
 export default function PrivacyPage() {
   const [scrolled, setScrolled] = useState(false);
@@ -229,6 +230,12 @@ export default function PrivacyPage() {
             <p style={{ marginTop: 14 }}>
               I cookie analitici vengono installati solo previo consenso esplicito dell'utente. Il consenso può essere revocato in qualsiasi momento agendo sulle impostazioni del proprio browser o tramite il componente aggiuntivo di opt-out di Google Analytics disponibile su{' '}
               <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noreferrer">tools.google.com/dlpage/gaoptout</a>.
+            </p>
+            <p>
+              Puoi modificare o revocare la tua scelta anche da qui:{' '}
+              <button type="button" className="cookie-settings-btn" onClick={openCookieSettings}>
+                Preferenze cookie
+              </button>
             </p>
             <p>
               Per istruzioni su come gestire i cookie dal browser: <a href="https://www.garanteprivacy.it/cookie" target="_blank" rel="noreferrer">garanteprivacy.it/cookie</a>.

@@ -62,11 +62,14 @@ export default function ContattiPage() {
       return;
     }
 
+    // Campo esca anti-bot: resta vuoto per gli utenti veri (vedi input "website" nel form)
+    const website = new FormData(e.currentTarget as HTMLFormElement).get('website') ?? '';
+
     try {
       const res = await fetch('/api/contatti', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ ...formData, website }),
       });
 
       const data = await res.json();
@@ -255,6 +258,11 @@ export default function ContattiPage() {
                 </div>
               ) : (
                 <form className="contatti-form" onSubmit={handleSubmit} noValidate>
+                  {/* Campo esca anti-bot: nascosto agli utenti, lo compilano solo i bot */}
+                  <input
+                    type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true"
+                    style={{ position: 'absolute', left: '-10000px', width: 1, height: 1, opacity: 0 }}
+                  />
                   <div className="contatti-form__row">
                     <div className={`cf ${focused === 'nome' || formData.nome ? 'cf--active' : ''}`}>
                       <label htmlFor="nome">Nome e Cognome *</label>

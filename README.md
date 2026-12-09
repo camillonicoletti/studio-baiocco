@@ -1,149 +1,109 @@
-# Studio Baiocco Romana — Sito Web
+# Studio Romana Baiocco — Website
 
-Sito web ufficiale di **Studio Baiocco Romana — Consulenza del Lavoro**, realizzato con Next.js e TypeScript. Il sito presenta i servizi dello studio, permette ai clienti di inviare richieste di contatto e include un'area riservata ai clienti.
+Production website for **Studio Romana Baiocco**, a labour-consulting firm (payroll, HR administration and employment law) in Matera, Italy.
+
+I designed, built and maintain it as a real client project, live since February 2026. The work covers UI, front end, the contact back end, analytics/consent and deployment.
 
 🌐 **Live:** [studioromanabaiocco.it](https://www.studioromanabaiocco.it)
 
 ---
 
-## Stack Tecnologico
+## Highlights
 
-| Tecnologia | Utilizzo |
+- **Hardened contact form.** A Next.js route handler validates every field, HTML-escapes user input before building the notification email, rate-limits requests per IP and filters bots with a honeypot field. Emails are sent through [Resend](https://resend.com), and the API key is read from environment variables.
+- **Consent-first analytics.** Google Analytics 4 loads only after the visitor accepts the cookie banner. Refusing or revoking the choice deletes the `_ga` cookies, and visitors can change their mind at any time from the Privacy Policy.
+- **Interactive 3D badge.** A physics-driven lanyard on the *Studio* page, built with React Three Fiber and Rapier.
+- **Downloadable forms library.** 11 forms (TFR, F24, F23, tax deductions, attendance sheet…) grouped by category, each with an in-page PDF preview.
+- **Local SEO and quick contact.** Page metadata targets local search, and a WhatsApp Business shortcut appears on every page.
+
+## Tech stack
+
+| Area | Technology |
 |---|---|
-| [Next.js 14](https://nextjs.org/) | Framework React con App Router |
-| [React](https://react.dev/) | UI e componenti |
-| [TypeScript](https://www.typescriptlang.org/) | Tipizzazione statica |
-| [Tailwind CSS](https://tailwindcss.com/) | Styling e layout |
-| [Resend](https://resend.com/) | Invio email dal form di contatto |
-| [Google Analytics 4](https://analytics.google.com/) | Analisi del traffico |
-| [Google Maps Embed](https://developers.google.com/maps) | Mappa nella pagina contatti |
-| [Vercel](https://vercel.com/) | Hosting e deploy continuo |
-| [Aruba](https://www.aruba.it/) | Registrazione dominio |
+| Framework | [Next.js 16](https://nextjs.org/) (App Router), [React 19](https://react.dev/) |
+| Language | [TypeScript](https://www.typescriptlang.org/) |
+| Styling | [Tailwind CSS 4](https://tailwindcss.com/) + per-page CSS |
+| 3D & motion | [Three.js](https://threejs.org/), [React Three Fiber](https://r3f.docs.pmnd.rs/), [Rapier](https://rapier.rs/), [Framer Motion](https://motion.dev/), [dotLottie](https://lottiefiles.com/) |
+| Email | [Resend](https://resend.com/) |
+| Analytics | Google Analytics 4, loaded only after consent |
+| Hosting | [Vercel](https://vercel.com/), with continuous deployment from `main` |
+| Domain & DNS | [Aruba](https://www.aruba.it/) |
 
----
+## Pages
 
-## Struttura del Progetto
+| Route | Content |
+|---|---|
+| `/` | Home: hero, services, institutional partners |
+| `/studio` | About the firm, with the interactive 3D badge |
+| `/servizi/consulenza` | Employment-law consulting |
+| `/servizi/paghe` | Payroll processing |
+| `/servizi/amministrazione` | HR administration |
+| `/modulistica` | Downloadable forms with preview |
+| `/contatti` | Contact form and map |
+| `/privacy` | Privacy & cookie policy (GDPR), with cookie preferences |
+
+## Project structure
 
 ```
-studio-baiocco/
-├── app/
-│   ├── layout.tsx              # Layout globale, metadata, GA4
-│   ├── page.tsx                # Homepage
-│   ├── globals.css             # Stili globali
-│   ├── navbar.css              # Stili navbar
-│   ├── favicon.ico             # Favicon
-│   ├── icon.png                # Icona Next.js
-│   ├── apple-icon.png          # Icona Apple
-│   ├── studio/
-│   │   └── page.tsx            # Pagina Studio
-│   ├── servizi/
-│   │   ├── consulenza/
-│   │   │   └── page.tsx        # Servizio: Consulenza del lavoro
-│   │   ├── paghe/
-│   │   │   └── page.tsx        # Servizio: Elaborazione paghe
-│   │   └── amministrazione/
-│   │       └── page.tsx        # Servizio: Amministrazione del personale
-│   ├── modulistica/
-│   │   └── page.tsx            # Pagina Modulistica
-│   ├── contatti/
-│   │   └── page.tsx            # Pagina Contatti con form e mappa
-│   └── privacy/
-│       └── page.tsx            # Privacy Policy (GDPR)
-├── api/
-│   └── contact/
-│       └── route.ts            # API route per invio email con Resend
-├── public/
-│   └── img/
-│       └── logo/
-│           └── logo_piccolo.png
-├── .env.local                  
-├── next.config.ts
-├── tailwind.config.ts
-├── tsconfig.json
-└── package.json
+app/
+├── layout.tsx                 # Root layout: metadata, splash screen, cookie consent
+├── page.tsx                   # Home
+├── studio/                    # About page
+├── servizi/                   # consulenza / paghe / amministrazione
+├── modulistica/               # Forms library
+├── contatti/                  # Contact form
+├── privacy/                   # Privacy & cookie policy
+├── api/contatti/route.ts      # Contact endpoint: validation, escaping, rate limit, Resend
+└── components/
+    ├── CookieConsent/         # Consent banner, loads GA4 only after opt-in
+    ├── SplashScreen/          # Intro animation
+    ├── lanyard/               # 3D physics badge (R3F + Rapier)
+    └── …                      # TiltedCard, WobbleCard, LogoLoop
+components/ui/                 # Shared UI primitives (shadcn/ui)
+lib/utils.ts                   # Class-name helper
+public/
+├── img/                       # Images and logos
+├── lanyard/                   # 3D model and textures
+├── lottie/                    # Lottie animations
+└── moduli/                    # Downloadable forms (PDF / XLSX)
 ```
 
----
+## Running locally
 
-## Pagine
-
-| Percorso | Descrizione |
-|---|---|
-| `/` | Homepage con hero, servizi e CTA |
-| `/studio` | Presentazione dello studio |
-| `/servizi/consulenza` | Consulenza del lavoro |
-| `/servizi/paghe` | Elaborazione paghe |
-| `/servizi/amministrazione` | Amministrazione del personale |
-| `/modulistica` | Download modulistica |
-| `/contatti` | Form di contatto + Google Maps |
-| `/privacy` | Informativa Privacy (GDPR) |
-
----
-
-## Avvio in Locale
-
-### Prerequisiti
-
-- [Node.js](https://nodejs.org/) versione 18 o superiore
-- [npm](https://www.npmjs.com/) o [yarn](https://yarnpkg.com/)
-
-### Installazione
+Requires **Node.js 20.9** or later.
 
 ```bash
-# 1. Clona il repository
-git clone https://github.com/tuo-username/studio-baiocco.git
+git clone https://github.com/camillonicoletti/studio-baiocco.git
 cd studio-baiocco
-
-# 2. Installa le dipendenze
 npm install
-
-# 3. Avvia il server di sviluppo
 npm run dev
 ```
 
-Apri [http://localhost:3000](http://localhost:3000) nel browser.
+Then open [http://localhost:3000](http://localhost:3000).
 
-### Comandi Disponibili
+The contact form only sends email if `RESEND_API_KEY` is set (see below). Without it, the endpoint replies with a clear error.
 
-```bash
-npm run dev       # Avvia il server di sviluppo
-npm run build     # Build di produzione
-npm run start     # Avvia il server di produzione (dopo build)
-npm run lint      # Controllo ESLint
-```
+| Command | What it does |
+|---|---|
+| `npm run dev` | Development server |
+| `npm run build` | Production build |
+| `npm run start` | Serve the production build |
+| `npm run lint` | ESLint |
 
----
+## Environment variables
 
-## Servizi Esterni
+| Name | Used by | Where to set it |
+|---|---|---|
+| `RESEND_API_KEY` | `app/api/contatti/route.ts` | `.env.local` for local work; Vercel → Settings → Environment Variables in production |
 
-### Resend
-Gestisce l'invio delle email dal form di contatto. Le richieste vengono inviate tramite una API route Next.js (`/api/contact`) che chiama l'API di Resend. [Dashboard Resend →](https://resend.com/overview)
+`.env*` files are git-ignored, so no secrets are stored in the repository.
 
-### Google Analytics 4
-Il tag GA4 è incluso nel `layout.tsx` globale. I cookie analitici vengono caricati solo previo consenso dell'utente, come da Privacy Policy. [Dashboard GA4 →](https://analytics.google.com/)
+## Deployment
 
-### Google Maps
-Mappa embed nella pagina `/contatti` che mostra la sede dello studio.
-
-### Aruba
-Gestisce la registrazione e il DNS del dominio `studioromanabaiocco.it`. Il dominio punta ai server di Vercel tramite record DNS.
+Every push to `main` is deployed by Vercel. The domain is registered at Aruba, and its DNS records point to Vercel. The *Area Clienti* button links to the firm's separate HR portal.
 
 ---
 
-## Privacy & GDPR
+Designed and developed by **Camillo Nicoletti** · [LinkedIn](https://www.linkedin.com/in/camillonicoletti)
 
-Il sito è conforme al Regolamento UE 2016/679 (GDPR). L'informativa completa è disponibile su `/privacy` e documenta il trattamento dei dati raccolti tramite form di contatto, cookie analitici (GA4), e i servizi di terze parti (Vercel, Aruba, Resend, Google).
-
----
-
-## Autore
-
-Sviluppato da **[Camillo Nicoletti](www.linkedin.com/in/camillonicoletti)**
-
-Per il cliente: **Studio Baiocco Romana — Consulenza del Lavoro** <br></br>
-📧 studiobaiocco@gmail.com
-📞 (+39) 347 700 5683
-
----
-
-*© 2026 Studio Baiocco Romana. Tutti i diritti riservati.*
+Brand, texts and images © Studio Romana Baiocco. All rights reserved.

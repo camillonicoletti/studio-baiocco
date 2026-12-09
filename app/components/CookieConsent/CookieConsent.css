@@ -1,0 +1,110 @@
+/* ========================================
+   COOKIE CONSENT BANNER
+   ======================================== */
+
+.cookie-banner {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  z-index: 9000; /* sotto lo splash screen (9999), sopra il resto */
+  width: calc(100% - 32px);
+  max-width: 760px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 20px 24px;
+  background: #ffffff;
+  color: #0a1628;
+  border-radius: 16px;
+  border: 1px solid rgba(0, 35, 132, 0.12);
+  box-shadow: 0 12px 40px rgba(0, 32, 112, 0.18);
+  animation: cookie-banner-in 0.35s ease-out;
+}
+
+.cookie-banner__text {
+  flex: 1;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.cookie-banner__title {
+  font-weight: 700;
+  font-size: 15px;
+  margin-bottom: 4px;
+  color: #002384;
+}
+
+.cookie-banner__text a {
+  color: #002384;
+  text-decoration: underline;
+}
+
+.cookie-banner__actions {
+  display: flex;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.cookie-banner__btn,
+.cookie-settings-btn {
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 10px 22px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.cookie-banner__btn--primary {
+  background: #002384;
+  color: #ffffff;
+  border: 2px solid #002384;
+}
+
+.cookie-banner__btn--primary:hover {
+  background: #002070;
+  border-color: #002070;
+}
+
+.cookie-banner__btn--secondary,
+.cookie-settings-btn {
+  background: transparent;
+  color: #002384;
+  border: 2px solid #002384;
+}
+
+.cookie-banner__btn--secondary:hover,
+.cookie-settings-btn:hover {
+  background: rgba(0, 35, 132, 0.08);
+}
+
+.cookie-banner__btn:focus-visible,
+.cookie-settings-btn:focus-visible {
+  outline: 3px solid rgba(0, 35, 132, 0.35);
+  outline-offset: 2px;
+}
+
+@keyframes cookie-banner-in {
+  from { opacity: 0; transform: translate(-50%, 16px); }
+  to   { opacity: 1; transform: translate(-50%, 0); }
+}
+
+@media (max-width: 640px) {
+  .cookie-banner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    bottom: 12px;
+    padding: 18px;
+  }
+
+  .cookie-banner__actions .cookie-banner__btn {
+    flex: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cookie-banner { animation: none; }
+}
